@@ -1,0 +1,151 @@
+===============================================
+IRIS ML DOCKER API - COMMAND REFERENCE
+===============================================
+
+--- SECTION 1: LOCAL TESTING ---
+
+# Train the model (run from app/ directory)
+cd app
+python train.py
+
+# Install dependencies
+pip install -r app/requirements.txt
+
+# Run Flask app locally (from project root)
+cd app
+python app.py
+
+# Test the API with curl
+curl http://localhost:5000/
+
+# Test prediction endpoint
+curl -X POST http://localhost:5000/predict ^
+  -H "Content-Type: application/json" ^
+  -d "{\"sepal_length\": 5.1, \"sepal_width\": 3.5, \"petal_length\": 1.4, \"petal_width\": 0.2}"
+
+
+--- SECTION 2: DOCKER OPERATIONS ---
+
+# Build Docker image
+docker build -t iris-ml-api .
+
+# Run Docker container (port mapping: 5000)
+docker run -p 5000:5000 iris-ml-api
+
+# Run container in detached mode (background)
+docker run -d -p 5000:5000 --name iris-api iris-ml-api
+
+# List all Docker images
+docker images
+
+# List running containers
+docker ps
+
+# Stop running container
+docker stop iris-api
+
+# Remove container
+docker rm iris-api
+
+# View container logs
+docker logs iris-api
+
+
+--- SECTION 3: DOCKER HUB OPERATIONS ---
+
+# Replace YOUR_DOCKER_USERNAME with your actual Docker Hub username
+
+# Login to Docker Hub
+docker login
+
+# Tag image for Docker Hub
+docker tag iris-ml-api YOUR_DOCKER_USERNAME/iris-ml-api:latest
+
+# Tag with version
+docker tag iris-ml-api YOUR_DOCKER_USERNAME/iris-ml-api:v1.0
+
+# Push to Docker Hub
+docker push YOUR_DOCKER_USERNAME/iris-ml-api:latest
+docker push YOUR_DOCKER_USERNAME/iris-ml-api:v1.0
+
+# Pull from Docker Hub
+docker pull YOUR_DOCKER_USERNAME/iris-ml-api:latest
+
+# Run pulled image
+docker run -p 5000:5000 YOUR_DOCKER_USERNAME/iris-ml-api:latest
+
+# Logout from Docker Hub
+docker logout
+
+
+--- SECTION 4: GITHUB OPERATIONS ---
+
+# Initialize local git repository
+git init
+
+# Add all files to staging area
+git add .
+
+# Commit changes
+git commit -m "Initial commit: ML Docker Assignment - Iris API"
+
+# Create remote repository using GitHub CLI (requires gh CLI)
+gh repo create mlops-docker-assignment --public --source=. --remote=origin --push
+
+# ALTERNATIVE: Manual GitHub setup (if gh CLI not available)
+# 1. Go to https://github.com/new
+# 2. Create repository named "mlops-docker-assignment"
+# 3. Run these commands:
+git remote add origin https://github.com/YOUR_USERNAME/mlops-docker-assignment.git
+git branch -M main
+git push -u origin main
+
+
+--- SECTION 5: COMPLETE WORKFLOW EXAMPLE ---
+
+# 1. Navigate to project
+cd mlops-docker-assignment
+
+# 2. Build image
+docker build -t iris-ml-api .
+
+# 3. Test locally
+docker run -p 5000:5000 iris-ml-api
+
+# 4. Test the API (in another terminal)
+curl http://localhost:5000/
+
+# 5. Tag for Docker Hub
+docker tag iris-ml-api YOUR_DOCKER_USERNAME/iris-ml-api:v1.0
+
+# 6. Login and push
+docker login
+docker push YOUR_DOCKER_USERNAME/iris-ml-api:v1.0
+
+# 7. Push to GitHub
+git add .
+git commit -m "Docker image ready for production"
+git push origin main
+
+
+--- SECTION 6: CLEANUP ---
+
+# Remove all stopped containers
+docker container prune -f
+
+# Remove unused images
+docker image prune -f
+
+# Remove everything (use with caution)
+docker system prune -a -f
+
+# Remove specific image
+docker rmi iris-ml-api
+
+===============================================
+NOTES:
+- Replace YOUR_DOCKER_USERNAME with your actual Docker Hub username
+- For Windows PowerShell, remove line continuation (^) or use backticks (`)
+- Ensure Docker Desktop is running before executing Docker commands
+- Model training must be completed before building the Docker image
+===============================================
